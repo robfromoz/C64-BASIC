@@ -1,0 +1,23 @@
+10 rem beat poetry generator
+20 rem original python code by unknown author, year unknown
+30 rem translated to basic by rob vonk 2026
+40 data radiant,bright,ecstatic,young,lithe,driving,running,splitting,wriggles
+50 data grows,stares,saunters,drives,smiles,raps,pen,inkwell,willow,sky
+60 data station,train,pane,window,sunlight,dust
+70 z=rnd(-ti):def fnr(x)=int(rnd(1)*x+1):ad=8:ve=7:no=10
+80 dim ad$(ad),ve$(ve),no$(no),wo$(4):for i=1 to ad:read ad$(i):next i
+90 for i=1 to ve:read ve$(i):next i:for i=1 to no:read no$(i):next i
+100 print"{147}{144}":poke 53280,1:poke 53281,1
+110 print"================ a poem ================":for x=1 to int(rnd(1)*7+5)
+120 wo$(1)=ad$(fnr(ad))+", "+ad$(fnr(ad)):wo$(2)=no$(fnr(no))+" "+ve$(fnr(ve))
+130 wo$(3)=no$(fnr(no))+" "+no$(fnr(no))+" "+ad$(fnr(ad))+" "+no$(fnr(no))
+140 for y=1 to int(rnd(1)*4+2):wo$=wo$(fnr(3)):print tab(fnr(40-len(wo$)));wo$
+150 if x-int(x/3)*3<>0 then 180
+160 print"     ";no$(fnr(no)):print"     ";no$(fnr(no))
+170 print"     the ";no$(fnr(no));"!":print
+180 if x-int(x/7)*7<>0 then 230
+190 wo$="the "+ad$(fnr(ad))+" "+no$(fnr(no))+" "+ve$(fnr(ve)):wo$(4)=""
+200 for i=1 to len(wo$):wo$(4)=wo$(4)+mid$(wo$,i,1)
+210 if i<len(wo$) then wo$(4)=wo$(4)+" "
+220 next i:print:print wo$(4):print
+230 next x
