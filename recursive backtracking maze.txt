@@ -1,0 +1,87 @@
+10 rem recursive backtracking maze algorithm by rob vonk 2024
+20 rem from "mazes for programmers" by jamis buck, 2015, pages 73-76
+30 rem shuffled direction random walk routine idea by jamis buck
+40 rem this program doesn't use a stack though, it stores each tunnel location
+50 rem in arrays x and y and backtracks to previous coordinates whenever it
+60 rem reaches a dead end. the maze is complete when it backtracks to the
+70 rem starting point, that is, x(1) and y(1).
+80 rem randomise, set maximum dimensions of maze, calculate number of cells
+90 rem mx and my must both be odd or maze won't display correctly
+100 rem works better with mx<=21 and my<=39
+110 z=rnd(-ti):mx=39:my=21:c=int(mx/2)*int(my/2)
+120 dim m$(my,mx),m(my,mx),s(4),x(c),y(c)
+130 for i=1 to my:if i/2=int(i/2) then 150
+140 for j=1 to mx:m$(i,j)="#":next j:goto 190
+150 for j=1 to mx:if j/2=int(j/2) then m$(i,j)=" ":m(i,j)=0:goto 170
+160 m$(i,j)="#"
+170 next j
+180 rem start at random cell
+190 next i:x=int(rnd(1)*(mx/2-1))*2+2:y=int(rnd(1)*(my/2-1))*2+2
+200 rem set random walk directions north = 1, east = 2, south = 3, west = 4
+210 n=1:for i=1 to 4:s(i)=i:next i
+220 rem set current cell to visited
+230 m(y,x)=1:x(n)=x:y(n)=y
+240 rem shuffle random walk directions
+250 for i=4 to 1 step -1:r=int(rnd(1)*4+1):t=s(r):s(r)=s(i):s(i)=t:next i
+260 rem cycle through list of directions
+270 for i=1 to 4:on s(i) goto 290,350,410,470
+280 rem if at very top try next direction
+290 if y=2 then 530
+300 rem if cell to north is visited try next direction
+310 if m(y-2,x)=1 then 530
+320 rem otherwise carve tunnel north
+330 y=y-2:n=n+1:m$(y+1,x)=" ":m(y,x)=1:x(n)=x:y(n)=y:goto 250
+340 rem if at far right try next direction
+350 if x=mx-1 then 530
+360 rem if cell to east is visited try next direction
+370 if m(y,x+2)=1 then 530
+380 rem otherwise carve tunnel east
+390 x=x+2:n=n+1:m$(y,x-1)=" ":m(y,x)=1:x(n)=x:y(n)=y:goto 250
+400 rem if at very bottom try next direction
+410 if y=my-1 then 530
+420 rem if cell to south is visited try next direction
+430 if m(y+2,x)=1 then 530
+440 rem otherwise carve tunnel south
+450 y=y+2:n=n+1:m$(y-1,x)=" ":m(y,x)=1:x(n)=x:y(n)=y:goto 250
+460 rem if at far left try next direction
+470 if x=2 then 530
+480 rem if cell to west is visited try next direction
+490 if m(y,x-2)=1 then 530
+500 rem otherwise carve tunnel west
+510 x=x-2:n=n+1:m$(y,x+1)=" ":m(y,x)=1:x(n)=x:y(n)=y:goto 250
+520 rem if there's nowhere to go, begin backtrack routine
+530 next i
+540 n=n-1:x=x(n):y=y(n)
+550 rem if at very top try next direction
+560 if y=2 then 620
+570 rem if cell to north is visited try next direction
+580 if m(y-2,x)=1 then 620
+590 rem otherwise carve tunnel north
+600 goto 330
+610 rem if at far right try next direction
+620 if x=mx-1 then 680
+630 rem if cell to east is visited try next direction
+640 if m(y,x+2)=1 then 680
+650 rem otherwise carve tunnel east
+660 goto 390
+670 rem if at very bottom try next direction
+680 if y=my-1 then 740
+690 rem if cell to south is visited try next direction
+700 if m(y+2,x)=1 then 740
+710 rem otherwise carve tunnel south
+720 goto 450
+730 rem if at far left try next direction
+740 if x=2 then 800
+750 rem if cell to west is visited try next direction
+760 if m(y,x-2)=1 then 800
+770 rem otherwise carve tunnel west
+780 goto 510
+790 rem if back at starting cell, display maze
+800 if n=1 then 840
+810 rem otherwise go back another cell
+820 goto 540
+830 rem make entrance and exit
+840 m$(1,2)=" ":m$(my,mx-1)=" "
+850 rem display maze
+860 print"{clear}{white}":poke 53280,0:poke 53281,0:for i=1 to my:for j=1 to mx
+870 print m$(i,j);:next j:print:next i
