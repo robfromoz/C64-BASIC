@@ -1,0 +1,9 @@
+10 rem perlin-like noise art by rob vonk 2026
+20 rem based on pseudocode assembled by tasklet using the prompt "can you do
+30 rem pseudocode that displays a procedurally-generated ascii pattern using
+40 rem formulas such as sin() cos() sqr() and tan()"
+50 w=80:h=65:sc=10:oc=3:open 1,4:cmd 1:for y=0 to h-1:for x=0 to w-1:am=1
+60 fr=1:mv=0:for o=0 to oc:sx=(x/w)*sc*fr:sy=(y/h)*sc*fr:nv=sin(sx)*cos(sy)
+70 va=va+nv*am:mv=mv+am:am=am*.5:fr=fr*2:next o:va=va/mv
+80 ch$=" .:o#":in=int((va+1)*.5*len(ch$)):if in<1 then in=1
+90 print mid$(ch$,in,1);:next x:print:next y:print#1:close 1

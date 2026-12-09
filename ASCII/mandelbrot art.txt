@@ -1,0 +1,12 @@
+10 rem mandelbrot iterative math art by rob vonk 2026
+20 rem based on pseudocode assembled by tasklet using the prompt "can you do
+30 rem pseudocode that displays a procedurally-generated ascii pattern using
+40 rem formulas such as sin() cos() sqr() and tan()"
+50 rem warning: this algorithm is slow!
+60 w=80:h=40:it=256:zo=1:open 1,4,7:cmd 1:for y=0 to h-1:for x=0 to w-1
+70 re=(x/w)*3/zo-1.5:im=(y/h)*3/zo-1.5:ir=0:tr=0:tm=0
+80 nr=tr^2-tm^2+re:ni=2*tr*tm+im:tr=nr:tm=ni:ma=sqr(tr^2+tm^2)
+90 if ma>2 then 110
+100 ir=ir+1:if ir<it then 80
+110 ch$=" .oO#&":in=ir-int(ir/len(ch$))*len(ch$)+1:print mid$(ch$,in,1);
+120 next x:print:next y:print#1:close 1
