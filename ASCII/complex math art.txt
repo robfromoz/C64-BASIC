@@ -1,0 +1,18 @@
+10 rem complex math art by rob vonk 2026
+20 rem based upon pseudocode written by ibm bob using the prompt "can you do
+30 rem pseudocode that displays a procedurally-generated ascii pattern using
+40 rem formulas such as sin() cos() sqr() and tan()"
+50 w=80:h=65:pi=3.14159266:ch$="@#%*+=:. ":cl=9:f1=2:f2=3:a1=1:a2=.5:sf=.1
+60 open 1,4:cmd 1:for y=0 to h-1:for x=0 to w-1:nx=(2*x/w)-1:ny=(2*y/h)-1
+70 di=sqr(nx*nx+ny*ny):an=0:if nx>0 then an=atn(ny/nx):goto 120
+80 if nx<0 and ny>=0 then an=atn(ny/nx)+pi:goto 120
+90 if nx<0 and ny<0 then an=atn(ny/nx)-pi:goto 120
+100 if nx=0 and ny>0 then an=pi/2:goto 120
+110 if nx=0 and ny<0 then an=-(pi/2)
+120 sx=nx*sf:sy=ny*sf:sd=di*sf:in=0:c1=sin(di*f1*pi)*a1:c2=cos(an*f2)*a2
+130 c3=sin(x*f1*pi)*cos(y*f2*pi)*.3:tv=tan(di*2):if tv<-1 then tv=-1
+140 if tv>1 then tv=1
+150 c4=tv*.2:c5=sqr(di)*.3:co=c1+c2+c3+c4+c5:no=(co+2)/4:if no<0 then no=0
+160 if no>1 then no=1
+170 in=int(no*cl):cr$=mid$(ch$,in+1,1):print cr$;:next x:print:next y:print#1
+180 close 1
