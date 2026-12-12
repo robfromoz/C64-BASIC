@@ -1,0 +1,44 @@
+10 rem randomised prim's maze algorithm by rob vonk 2026
+20 rem from "mazes for programmers" by jamis buck, 2015, pages 175-183
+30 rem wall calculation formula by reddit user bildramer
+40 rem frontier cell list logic bug fixed by claude
+50 rem mx and my must be odd or maze won't display properly
+60 z=rnd(-ti):mx=39:my=21:c=int(mx/2)*int(my/2):tw=int(((mx-2)*(my-2)-1)/2)
+70 rem m$ is the main maze array
+80 rem fx and fy hold the x and y locations of frontier cells
+90 rem ax and ay hold the x and y locations of 'in' cells
+100 rem wx and wy hold the x and y locations of walls adjacent to 'in' cells
+110 dim m$(my,mx),fx(c),fy(c),ax(c),ay(c),wx(tw),wy(tw)
+120 for i=1 to my:for j=1 to mx:m$(i,j)="#":next j:next i:f=0
+130 x=int(rnd(1)*(mx/2-1))*2+2:y=int(rnd(1)*(my/2-1))*2+2:m$(y,x)=" "
+140 rem establish frontier cells
+150 if y=2 then 180
+160 if m$(y-2,x)=" " or m$(y-2,x)="f" then 180
+170 f=f+1:fx(f)=x:fy(f)=y-2:m$(fy(f),fx(f))="f"
+180 if x=mx-1 then 210
+190 if m$(y,x+2)=" " or m$(y,x+2)="f" then 210
+200 f=f+1:fx(f)=x+2:fy(f)=y:m$(fy(f),fx(f))="f"
+210 if y=my-1 then 240
+220 if m$(y+2,x)=" " or m$(y+2,x)="f" then 240
+230 f=f+1:fx(f)=x:fy(f)=y+2:m$(fy(f),fx(f))="f"
+240 if x=2 then 280
+250 if m$(y,x-2)=" " or m$(y,x-2)="f" then 280
+260 f=f+1:fx(f)=x-2:fy(f)=y:m$(fy(f),fx(f))="f"
+270 rem choose frontier cell at random
+280 c=int(rnd(1)*f+1):x=fx(c):y=fy(c):fx(c)=fx(f):fy(c)=fy(f):f=f-1:fl=0
+290 if y=2 then 310
+300 if m$(y-2,x)=" " then fl=fl+1:ax(fl)=x:ay(fl)=y-2:wx(fl)=x:wy(fl)=y-1
+310 if x=mx-1 then 330
+320 if m$(y,x+2)=" " then fl=fl+1:ax(fl)=x+2:ay(fl)=y:wx(fl)=x+1:wy(fl)=y
+330 if y=my-1 then 350
+340 if m$(y+2,x)=" " then fl=fl+1:ax(fl)=x:ay(fl)=y+2:wx(fl)=x:wy(fl)=y+1
+350 if x=2 then 400
+360 if m$(y,x-2)=" " then fl=fl+1:ax(fl)=x-2:ay(fl)=y:wx(fl)=x-1:wy(fl)=y
+370 rem if more than one 'in' cell is adjacent to the frontier cell that we
+380 rem have chosen, pick one at random. c will always be 1 if there are no
+390 rem adjacent 'in' cells
+400 c=int(rnd(1)*fl+1):m$(wy(c),wx(c))=" ":m$(y,x)=" "
+410 rem if no more frontier cells, add entry and exit and display maze
+420 if f>0 then 150
+430 m$(1,2)=" ":m$(my,mx-1)=" ":print"{clear}{white}":poke 53280,0:poke 53281,0
+440 for i=1 to my:for j=1 to mx:print m$(i,j);:next j:print:next i
