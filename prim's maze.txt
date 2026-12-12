@@ -35,8 +35,8 @@
 350 if x=2 then 400
 360 if m$(y,x-2)=" " then fl=fl+1:ax(fl)=x-2:ay(fl)=y:wx(fl)=x-1:wy(fl)=y
 370 rem if more than one 'in' cell is adjacent to the frontier cell that we
-380 rem have chosen, pick one at random. c will always be 1 if there are no
-390 rem adjacent 'in' cells
+380 rem have chosen, pick one at random. c will always be 1 if there is 
+390 rem only one adjacent 'in' cell
 400 c=int(rnd(1)*fl+1):m$(wy(c),wx(c))=" ":m$(y,x)=" "
 410 rem if no more frontier cells, add entry and exit and display maze
 420 if f>0 then 150
