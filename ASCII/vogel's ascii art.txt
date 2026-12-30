@@ -1,0 +1,12 @@
+10 rem vogel's formula ascii art by rob vonk 2026
+20 rem based on pseudocode assembled by claude ai using the prompt "are you
+30 rem familiar with vogel's formula" and entering "yes" when asked if
+40 rem claude wanted to render it as ascii art
+50 ga=137.508:np=600:sc=1:pi=atn(1)*4:co=79:ro=39:cx=co/2:cy=ro/2:cs=.5
+60 gr$="@O o.":dim gr$(ro,co):open 1,4,7:cmd 1:for y=0 to ro:for x=0 to co
+70 gr$(y,x)=" ":next x:next y:rm=sc*sqr(np):for n=1 to np+1:ar=n*ga*pi/180
+80 r=sc*sqr(n):px=cx+r*cos(ar):py=cy+r*sin(ar)*cs:cl=int(px):rw=int(py)
+90 if rw<0 or rw>ro or cl<0 or cl>co then 110
+100 t=r/rm:gi=int(t*len(gr$)):gr$(rw,cl)=mid$(gr$,gi+1,1)
+110 next n:for y=0 to ro:for x=0 to co:print gr$(y,x);:next x:print:next y
+120 print#1:close 1
