@@ -1,0 +1,16 @@
+10 rem ascii art generator (qwable) by rob vonk 2026
+20 rem based on pseudocode assembled by qwable ai using the prompt "can you do
+30 rem pseudocode that displays a procedurally-generated ascii pattern using
+40 rem formulas such as sin() cos() sqr() and tan()"
+50 h=65:w=80:k1=.12:k2=.08:k3=.2:open 1,4:cmd 1:for ro=1 to h:for co=1 to w
+60 x=(co-w/2):y=(ro-h/2):t1=sin(x*k1+y*k2):t2=sin(y*k3-x*k1)
+70 ma=sqr(t1*t1+t2*t2):t3=cos(x*k2+y*k1):t4=tan(x*k3)
+80 t4=abs(t4)/(1+abs(t4)*.01):de=(ma*.4)+(t3*.3)+(t4*.2):ch$="@"
+90 if de<=.12 then ch$=".":goto 160
+100 if de<=.22 then ch$=":":goto 160
+110 if de<=.35 then ch$="-":goto 160
+120 if de<=.45 then ch$="=":goto 160
+130 if de<=.55 then ch$="+":goto 160
+140 if de<=.7 then ch$="*":goto 160
+150 if de<=.85 then ch$="#"
+160 print ch$;:next co:print:next ro:print#1:close 1
